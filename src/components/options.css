@@ -1,0 +1,92 @@
+button.option-action { position: relative; isolation: isolate }
+.option-nav { margin: 0 15px 6px }
+.choice-row { margin-block: 7px 12px; min-width: 0 }
+.choice-row[aria-disabled=true] { opacity: .55 }
+.choice-row .focus-modes { background: #ffffff0e; border: 1px solid #ffffff14 }
+.choice-row .focus-modes [role=radio] { padding: 0 3px; font-size: 13px }
+.soft-track { display: flex; position: relative; isolation: isolate; border-radius: 24px; background: #071c304d; outline: 1px solid #ffffff18 }
+.soft-track button { height: 40px; flex: 1; min-width: 0; color: #cfe3ed; font-size: 13px }
+.panel-scroll .soft-track button[aria-pressed=true], .soft-track button[aria-pressed=true], .panel-scroll .soft-track button[aria-pressed=true]:hover:enabled { background: transparent; color: #fff; font-weight: 600 }
+.soft-track i { position: absolute; inset: 0 auto 0 0; z-index: -1; transition: transform .44s var(--press); pointer-events: none }
+.soft-track i::after { content: ''; position: absolute; inset: 4px; border-radius: 22px; background: linear-gradient(160deg,#ccfff536,#83ced121); box-shadow: inset 0 1px 1px #fff5, 0 3px 8px #00122033; backdrop-filter: blur(14px) }
+header .utilities .picker { padding-inline: 11px; width: auto; gap: 5px; font-size: 14px }
+.picker > span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
+button.picker svg.lucide-chevron-down { width: 12px; opacity: .8 }
+.pick-list { position: fixed; inset: auto; width: 192px; margin: 0; padding: 6px; border: 1px solid #ffffff30; border-radius: 21px; background: #0c2439dd; backdrop-filter: blur(26px) saturate(145%); color: #ecf9ff; box-shadow: 0 16px 46px #0004; overflow: auto; scrollbar-width: thin }
+.pick-list:popover-open { display: grid; gap: 4px }
+.pick-list button.option-action { display: flex; justify-content: space-between; width: 100%; min-width: 0; padding: 0 12px; height: 36px; font-size: 13px; border-radius: 16px; color: inherit }
+.pick-list button span { white-space: nowrap; text-overflow: ellipsis; overflow: hidden }
+.pick-list button:is(:hover,[aria-pressed=true]) { background: #bef4ea29; color: #d1fff6 }
+.pick-list button svg { width: 14px }
+.verse-pages { display: flex; gap: 6px; margin: 14px 0 8px }
+.verse-pages button, .track .picker { background: #ffffff12; height: 34px; min-width: 34px; gap: 8px; font-size: 13px }
+.verse-pages > .picker { flex: 1 }
+.track .picker { max-width: 62%; padding-inline: 14px }
+.color-set button i { display: block; width: 100%; height: 100%; border-radius: inherit }
+.option-slider { width: 100%; min-width: 0; margin: 9px 0 12px }
+.option-slider .liquid-slider { margin: 0 }
+.option-slider .liquid-slider > div > div:first-child { position: absolute; clip-path: inset(50%); width: 1px; height: 1px }
+.option-slider .slider-title { display: flex; align-items: center; justify-content: space-between; font-size: 14px; margin-bottom: 4px }
+.option-slider .slider-title output { display: inline-flex; align-items: center; color: #b5e6df; font-variant-numeric: tabular-nums; font-size: 14px }
+.option-slider > input[type=range] { width: 100%; margin: 0; accent-color: #9ce4da; cursor: pointer }
+.scene[data-reduced=false] :is(.pick-list:popover-open,.panel-scroll,.verses,.fold[open] > :not(summary)) { animation: drift-in .3s var(--ease) }
+.scene[data-reduced=false][data-liquid=false] :is(.option-action,summary,.toggle,input,.soft-track button,.segmented button,.slider-title) { transition: translate .24s, filter .24s, background-color .26s, box-shadow .26s; backdrop-filter: blur(10px) }
+.scene[data-reduced=false][data-liquid=false] :is(.option-action,summary,.toggle,input,.soft-track button,.segmented button):hover { translate: 0 -1px; box-shadow: inset 0 0 18px #e0fffc16 }
+.scene[data-reduced=false][data-liquid=false] :is(.option-action,summary,.toggle,.soft-track button,.segmented button):active { filter: blur(.9px); translate: 0 1px }
+.scene[data-reduced=false][data-liquid=false] :is(.toggle i::before,.sound-switch i::before,.thumb) { backdrop-filter: blur(14px); transition: transform .46s var(--press), filter .28s }
+.scene[data-reduced=false][data-liquid=false] :is(.toggle:active i::before,.sound-switch:active i::before,.soft-track:active i,.segmented:active .thumb) { filter: blur(2px) }
+@keyframes drift-in { from { opacity: 0; filter: blur(5px); translate: 0 7px } to { filter: blur(0); opacity: 1; translate: 0 0 } }
+.volume-inline { width: 82px }
+.volume-inline .option-slider, .timeline .option-slider { margin: 0; display: grid; align-items: center }
+.transport .liquid-slider input { width: 1px }
+@container (width < 980px) { .transport .volume-inline { display: none } }
+.film-picker button.picker { width: clamp(66px, 50cqw - 290px, 200px); display: flex; gap: 4px; padding: 0 10px 0 40px; font-size: 13px }
+.film-picker .open-library { z-index: 2 }
+@container (width < 1040px) {
+  .film-picker button.picker { width: 66px }
+  .film-picker button.picker > span { display: none }
+}
+.utilities .pick-list button + button::before { display: none }
+.scene:has(.pick-list:popover-open) .chrome { opacity: 1 }
+.scene[data-reduced=false][data-liquid=false] :is(.toggle[aria-checked=true],.toggle[aria-checked=false]) i::before { will-change: transform }
+.scene[data-reduced=false][data-liquid=false] :is(.soft-track button[aria-pressed=true],.pick-list button[aria-pressed=true],.sound-grid button[aria-pressed=true],.color-set button[aria-pressed=true],.fold[open] > summary) { animation: soft-select .35s var(--ease) }
+@keyframes soft-select { from { translate: 0 3px; filter: blur(2px) } to { translate: 0; filter: blur(0) } }
+.scene .option-slider > input[type=range] { appearance: none; height: 8px; border-radius: 8px; background: #c7f4ff38; margin: 10px 0; backdrop-filter: blur(12px) }
+.scene .option-slider > input[type=range]::-webkit-slider-thumb { appearance: none; width: 28px; height: 16px; background: #d5f5f2ef; border-radius: 20px; box-shadow: 0 2px 8px #0003; transition: transform .3s, filter .3s }
+.scene[data-reduced=false] .option-slider > input[type=range]:active::-webkit-slider-thumb { transform: scale(1.22); filter: blur(.65px) }
+.option-field { min-width: 0; border-radius: 13px; position: relative; isolation: isolate }
+.verse-form .option-field :is(textarea,input) { width: 100% }
+.focus-modes > canvas { max-height: none; filter: opacity(.54) }
+.scene[data-liquid=false][data-reduced=false] .option-field:focus-within { animation: soft-select .3s var(--ease) }
+.pick-list button[aria-pressed=true] { box-shadow: inset 0 0 0 1px #ccfff655 }
+.pick-list:popover-open { background-color: #10283bf9 }
+.pick-list .option-action:is(:hover,:focus-visible,[aria-pressed=true])::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(110deg, #a1e6da22, #8bcfed12); box-shadow: inset 0 0 0 1px #d6faff32;
+}
+.pick-list .option-action > span { position: relative; z-index: 1 }
+.scene[data-liquid=false][data-reduced=false] .option-slider:has(input:active) output { animation: soft-select .22s ease-out }
+.verse-form > .option-field:first-child { grid-column: 1 / -1 }
+.verse-form textarea { display: block }
+.verse-form small { z-index: 1 }
+.verse-form .option-action[data-glass-ready] { color: #dbfff7; box-shadow: inset 0 0 0 1px #b8f5ed45 !important }
+/* The whole open menu shares one lens. Its canvas cannot enlarge the scroll area. */
+.pick-list { overflow-x: hidden; scrollbar-width: none; overscroll-behavior: contain }
+.pick-list::-webkit-scrollbar { display: none }
+.pick-list .menu-lens { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: .16; overflow: clip }
+.pick-list button.option-action { min-width: 0; max-width: 100% }
+.panel .panel-scroll { min-width: 0; overflow-x: hidden; overflow-y: auto }
+.panel-scroll .choice-row, .panel-scroll .option-slider { min-width: 0; max-width: 100% }
+.panel h2.material-title { margin-top: 14px }
+.material-choice :is(.soft-track button, [role=radio]) { white-space: nowrap; font-size: 12px }
+.material-choice .focus-modes [role=radio] { font-size: 12px; min-width: 0 }
+.panel .splash-preview { font-size: 12px; color: #c7f6ee; padding: 6px 14px; background: #b5fff316 }
+.scene[data-liquid=true] .fold > summary { border-radius: 14px; padding-inline: 10px; margin-block: 4px; background: linear-gradient(115deg,#c8edff15,#accdeb07); box-shadow: inset 0 1px #f0ffff22 }
+.scene[data-liquid=true] .option-action:enabled:hover { box-shadow: inset 0 0 16px #d5f5ff22 }
+.scene .sound-grid button[aria-pressed=true] {
+  color: #efffff; background: linear-gradient(135deg,#276879,#235365);
+  box-shadow: inset 0 0 0 1.5px #b7f6ff, inset 0 1px 14px #88e3ff33, 0 0 9px #81dded17;
+}
+.sound-grid button[aria-pressed=true] svg { color: #baf7ff }
+.panel-scroll .liquid-slider { overflow-x: clip; overflow-y: visible; margin-inline: -12px; padding-inline: 12px }
+.scene .sound-grid button[aria-pressed=true] { outline: 1.5px solid #adefff; outline-offset: -2px }

@@ -1,0 +1,330 @@
+@import 'tailwindcss';
+@import './components/ui/glass.css';
+@import './components/settings.css';
+@import './components/video.css';
+@import './components/online.css';
+@import './components/options.css';
+@custom-variant dark (&:where(.scene, .scene *));
+
+@font-face {
+  font-family: Inter;
+  src: url('/fonts/inter-latin-var.woff2') format('woff2');
+  font-weight: 400 500;
+}
+@font-face {
+  font-family: Instrument;
+  src: url('/fonts/instrument-serif-latin-italic.woff2') format('woff2');
+  font-style: italic;
+}
+* { box-sizing: border-box }
+body, figure, blockquote, h2 { margin: 0 }
+body { font-family: Inter, 'Microsoft JhengHei UI', 'Microsoft JhengHei', 'PingFang TC', sans-serif; background: #002031 }
+button:where(:not([data-glass-host], .focus-modes *, .liquid-switch *, .liquid-slider *)), button:where(.option-action) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: 0;
+  background: none;
+  border-radius: 99px;
+  -webkit-tap-highlight-color: transparent;
+}
+button:disabled { cursor: default }
+button:focus-visible { outline: 2px solid currentColor; outline-offset: -4px }
+svg { width: 19px; height: 19px; stroke-width: 1.7; flex: none }
+.scene {
+  --ink: #f5f9fc;
+  --scene: #002031;
+  --outline: #c2e6ff13;
+  --sheet: #0c2b3ca6;
+  --press: cubic-bezier(.24,1.44,.48,1);
+  --ease: cubic-bezier(.22,.82,.18,1);
+  --white: 255 255 255;
+  height: 100dvh;
+  min-height: 410px;
+  color: var(--ink);
+  user-select: none;
+  --edge: clamp(22px, 3.6vw, 72px);
+  --foot: clamp(24px, 8cqh, 106px);
+  position: relative;
+  container-type: size;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: color-mix(in srgb, var(--scene) calc(var(--light) * 100%), black);
+  transition: background .32s, color .32s;
+}
+
+.scene[data-controls=false] { cursor: none }
+header {
+  position: absolute;
+  inset: clamp(18px, 4cqh, 52px) var(--edge) auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.brand { font-size: 12px; font-weight: 620; letter-spacing: .21em }
+.brand span { margin: 0 3px; opacity: .5; font-weight: 430 }
+.utilities { padding: 4px; gap: 1px }
+.utilities button { width: 41px; height: 38px }
+.utilities button:hover, .panel-title button:hover { background: #ffffff1a }
+.utilities button + button::before {
+  position: absolute;
+  left: -1px;
+  height: 14px;
+  border-left: 1px solid currentColor;
+  opacity: .18;
+  content: '';
+}
+.utilities button + button svg { width: 17px }
+
+.selector, .readout, .quote, .actions {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.selector { top: 21% }
+.segmented { padding: 4px; width: clamp(302px, 42cqh, 370px); height: clamp(42px, 5.9cqh, 54px) }
+.segmented button { flex: 1; height: 100%; font-size: 13px; font-weight: 480; white-space: nowrap }
+.segmented button[aria-pressed=false]:not(:hover) { opacity: .83 }
+.segmented button[aria-pressed=true] { font-weight: 570; color: var(--selected-ink, inherit) }
+.segmented button:disabled[aria-pressed=false] { opacity: .56 }
+.segmented > .thumb {
+  position: absolute;
+  left: 4px;
+  width: calc((100% - 8px) / 3);
+  height: calc(100% - 8px);
+  border-radius: 99px;
+  background-color: var(--selection);
+  box-shadow: inset 0 1px 1px #ffffff61, inset 0 -1px 1px #ffffff18, 0 2px 5px #00101a1f;
+  transition: transform .48s var(--press), background-color .35s;
+}
+.readout {
+  top: 43%;
+  font-size: calc(min(21cqh, 22cqw, 250px) * var(--scale));
+  pointer-events: none;
+}
+.letters {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 1.36em;
+  font-weight: 600;
+  white-space: nowrap;
+  letter-spacing: .04em;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--outline);
+  line-height: 1;
+}
+.time {
+  position: relative;
+  font-size: 1em;
+  line-height: 1;
+  padding-right: .058em;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.058em;
+}
+
+.time { display: flex; align-items: center; white-space: nowrap }
+.digit-window { display: block; overflow: clip; height: 1em; letter-spacing: normal; margin-right: -.058em }
+.digit-window > span { display: block; position: relative; height: 100% }
+.digit-window > span::before { position: absolute; left: 0; top: 100%; content: attr(data-previous) }
+.edit-time { position: absolute; inset: 0; pointer-events: auto; border-radius: .1em }
+.edit-time:focus-visible { outline-offset: 5px }
+.cycle, .rounds { display: flex; justify-content: center; align-items: center; gap: 8px }
+.cycle {
+  position: absolute;
+  top: calc(100% + 2.5cqh);
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .1em;
+  min-height: 14px;
+  white-space: nowrap;
+  gap: 15px;
+  line-height: 1.1;
+}
+.phase { text-transform: uppercase; opacity: .73; letter-spacing: .15em; font-size: 10px }
+.rounds i { width: 5px; height: 5px; border-radius: 10px; background: currentColor; opacity: .24 }
+.rounds .current { opacity: .92; width: 16px }
+.rounds .done { opacity: .7 }
+.quote { top: 69%; width: 75%; text-align: center; transition: opacity .32s var(--ease) }
+.quote figure { margin: auto }
+blockquote { overflow-wrap: anywhere; font: clamp(17px, 2.7cqh, 30px)/1.45 Instrument, "Songti TC", "PMingLiU", serif; line-break: strict; opacity: .92; text-wrap: balance }
+blockquote span { display: block; white-space: nowrap }
+blockquote[data-pair=true] span:first-child { text-align: left }
+blockquote[data-pair=true] span:last-child { text-align: right }
+figcaption a { color: inherit; text-decoration: none }
+figcaption a:hover { text-decoration: underline; text-underline-offset: 4px }
+figcaption img { height: 28px; margin: auto; filter: invert(1) }
+figcaption { overflow-wrap: anywhere;
+  text-transform: uppercase;
+  font-size: clamp(10px, 1.28cqh, 13px);
+  font-weight: 500;
+  letter-spacing: .22em;
+  margin-top: 1.7cqh;
+  opacity: .63;
+}
+.actions {
+  bottom: var(--foot);
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.round button { width: 49px; height: 49px }
+.start { --extra: var(--emphasis) }
+.start button { height: 60px; min-width: 166px; padding: 0 26px; white-space: nowrap; gap: 11px; font-size: 17px; font-weight: 540 }
+.start svg { width: 17px; height: 17px; stroke-width: 2.1 }
+[data-compact=true] .selector { top: calc(clamp(18px, 4cqh, 52px) + 23px) }
+[data-compact=true] .readout {
+  --clock: calc(clamp(46px, 8.5cqh, 82px) * var(--scale));
+  top: calc(100% - var(--foot) - 60px - 31px - var(--clock) / 2);
+  font-size: var(--clock);
+}
+[data-compact=true] .cycle { top: calc(100% + 4px) }
+[data-compact=true] .letters { -webkit-text-stroke-width: .8px }
+.chrome, .readout { transition-property: top, font-size, opacity; transition-duration: .5s, .5s, .32s; transition-timing-function: var(--ease) }
+/* Follow container units directly while the window moves. Preserve opacity and material. */
+html[data-resizing] .scene :is(.chrome,.readout,.quote) { transition-property: opacity }
+/* Keep the timer glyphs at a stable raster size during live resizing. The
+   cycle indicator stays in layout, independent of the transformed face. */
+@supports (transform: scale(calc(1em / 1px))) {
+  html[data-resizing]:not([data-fullscreen-switch]) .readout { height: 1em }
+  html[data-resizing]:not([data-fullscreen-switch]) .clock-face {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max-content;
+    transform: translate(-50%, -50%) scale(calc(1em / 160px));
+    will-change: transform;
+  }
+  html[data-resizing]:not([data-fullscreen-switch]) .clock-face .time { font-size: 160px }
+  html[data-resizing]:not([data-fullscreen-switch]) .clock-face .letters {
+    font-size: 217.6px;
+    -webkit-text-stroke-width: 1px;
+  }
+}
+html[data-resizing] .quote blockquote span { white-space: normal; text-wrap: wrap }
+.round button:disabled { opacity: .62 }
+.chrome[inert], .readout[aria-hidden=true], .quote[inert] { opacity: 0; pointer-events: none }
+@container (height < 610px) {
+  .selector { top: 24% }
+  .readout { top: 43%; font-size: calc(min(18cqh, 22cqw) * var(--scale)) }
+  .quote { top: 69% }
+  .actions { bottom: 5cqh; gap: 12px }
+  .round button { width: 42px; height: 42px }
+  .start button { min-width: 150px; padding: 0 16px; height: 49px; font-size: 16px }
+  [data-compact=true] .readout { --clock: calc(44px * var(--scale)); top: calc(95% - 80px - var(--clock) / 2) }
+}
+@container (width < 710px) {
+  [data-compact=true] .selector { top: max(100px, 16%) }
+  .segmented { width: min(94cqw, 326px) }
+  .segmented button { font-size: 12px }
+  blockquote { font-size: min(4cqw, 2.9cqh) }
+  .letters { font-size: 1.15em }
+  .brand { font-size: 10px }
+  dialog { right: 16px }
+}
+@container (height < 470px) {
+  .selector { top: 45px }
+  .readout { top: 38% }
+  .quote { top: 65% }
+  .actions { bottom: 4cqh }
+  [data-compact=true] .readout { --clock: calc(36px * var(--scale)); top: calc(96% - 78px - var(--clock) / 2) }
+  header { top: 22px }
+}
+@container (width < 1220px) {
+  [data-compact=true] .selector { top: calc(clamp(18px, 4cqh, 52px) + 81px) }
+}
+@container (height < 470px) and (width < 1220px) {
+  header { top: 7px }
+  .selector, [data-compact=true] .selector { top: 84px }
+  .readout { top: 40%; font-size: calc(15cqh * var(--scale)) }
+  .quote { top: 64% }
+}
+
+@container (height < 610px) {
+  .cycle { top: calc(100% + 1.6cqh) }
+  blockquote { font-size: 16px }
+  figcaption { margin-top: 5px }
+}
+@container (height < 480px) {
+  .cycle { top: calc(100% + .9cqh) }
+  [data-compact=true] .cycle { top: 100% }
+  blockquote { font-size: 15px }
+}
+@container (width < 530px) {
+  .actions { gap: 9px }
+  .start button { font-size: 15px; padding: 0 12px }
+  blockquote { font-size: min(4cqw, 2.85cqh) }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important }
+  .surface::before { display: none }
+}
+[data-reduced=true] *, [data-reduced=true] *::before, [data-reduced=true] *::after { transition: none !important; animation: none !important }
+[data-reduced=true] .glass:is(.round,.start):is(:hover,:active),
+[data-reduced=true] .glass button:active { transform: none }
+
+.nav-tools, .window-controls { display: flex; align-items: center }
+.nav-tools { gap: 12px; justify-self: end }
+.window-controls { position: relative; gap: 1px }
+.window-controls button { width: 34px; height: 34px }
+.window-controls button:hover { background: #ffffff20 }
+.window-controls button:last-of-type:hover { background: #ba3c4c }
+.window-controls svg, .online-bar .window-controls svg { width: 15px; height: 15px }
+.window-controls button:nth-child(2) svg { width: 12px }
+.window-controls [role=alert] { position: absolute; top: 100%; right: 0; white-space: nowrap; font-size: 11px }
+[data-desktop=true] .brand { cursor: move }
+[data-desktop=true] header { min-height: 43px }
+[data-desktop=true] .window-controls { text-shadow: 0 1px 4px #000 }
+[data-desktop=true] .window-controls svg { filter: drop-shadow(0 1px 2px #001526aa) }
+@container (width < 1040px) {
+  [data-desktop=true] .nav-tools { gap: 6px }
+  [data-desktop=true] .window-controls button { width: 28px }
+  [data-desktop=true] .online-bar .utilities button { width: 32px }
+  [data-desktop=true] .film-picker select { width: 66px; color: transparent }
+  [data-desktop=true][data-compact=true] .segmented { width: 298px }
+}
+@container (width < 855px) {
+  [data-desktop=true] .online-bar .start button { font-size: 13px; min-width: 94px; padding-inline: 11px }
+}
+
+/* Application layout around the upstream controls. */
+.mode-track { width: clamp(302px, 42cqh, 370px) }
+.mode-track .focus-modes { background-color: rgb(13 35 48 / calc(.45 + .09 * var(--intensity))); box-shadow: 0 8px 24px #00152426 }
+.focus-modes [role=radio] { flex: 1; color: #eefaff; font-weight: 500 }
+.focus-modes [aria-checked=true] { color: #fff; font-weight: 650 }
+.mode-track[aria-disabled=true] [aria-checked=false] { opacity: .6 }
+.liquid-actions { bottom: calc(var(--foot) + 6px) }
+@container (height < 610px) { .liquid-actions { bottom: calc(5cqh + 1px) } }
+.liquid-actions .focus-primary { min-width: 166px; font-size: 16px; color: #102e32; background-color: #b9eee5 }
+.liquid-actions button:not(.focus-primary) { background-color: #112d4370; color: white }
+.liquid-actions button:disabled { opacity: .58 }
+.liquid-switch { min-height: 46px; display: flex; align-items: center }
+.liquid-switch > div { width: 100%; justify-content: space-between }
+.liquid-switch label { flex: 1; padding-block: 6px }
+.liquid-switch label > span:first-child { font-size: 14px; color: #f3f9fc }
+.liquid-switch label > span + span { font-size: 11px; color: #bdd0db }
+.liquid-slider { margin: 9px 0 12px }
+.liquid-slider label { color: #f3f9fc; font-size: 14px; font-weight: 400 }
+.liquid-slider .text-neutral-500 { color: #b5e6df }
+.liquid-slider .text-neutral-500:has(.t-reel)::after { content: '%' }
+@container (width < 850px) {
+  .mode-track { width: min(292px, 93cqw) }
+  .liquid-actions .focus-primary { min-width: 140px; padding-inline: 15px }
+}
+@container (width < 520px) {
+  .liquid-actions .focus-primary { min-width: 100px; font-size: 14px; padding-inline: 10px }
+}
+/* Keep the primary action distinct without requiring a WebGL context. */
+.scene[data-desktop=true][data-basic=false] > .actions .start {
+  --extra: #b9eee5e6;
+  --ink: #102e32;
+}

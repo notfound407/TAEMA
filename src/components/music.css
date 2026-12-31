@@ -1,0 +1,79 @@
+header:has(.now-playing) { gap: clamp(12px, 1.6cqw, 30px) }
+header:has(.now-playing) > :is(.brand, .nav-tools) { flex: none }
+header .now-playing {
+  display: grid;
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 550px;
+  height: 46px;
+  grid-template-columns: 34px minmax(0, 1fr) minmax(0, .9fr) auto;
+  grid-template-areas: "art copy time controls";
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px 6px 7px;
+  border-radius: 20px;
+  --extra: #0b2238be;
+  --blur: 22px;
+  color: #f4faff;
+  animation: reveal .28s var(--ease);
+}
+.now-playing > :not(.surface) { position: relative; min-width: 0 }
+.album-art { grid-area: art; display: grid; place-items: center; aspect-ratio: 1; border-radius: 11px; background: #c9fff326; color: #b0efe5; overflow: hidden }
+.album-art img { width: 100%; height: 100%; object-fit: cover }
+/* Equal side tracks keep the music card on the viewport axis, regardless of logo width. */
+header[data-fullscreen=true]:has(.now-playing) {
+  display: grid;
+  grid-template-columns: 1fr min(550px, calc(100% - 560px)) 1fr;
+}
+header[data-fullscreen=true] .brand { justify-self: start }
+header[data-fullscreen=true] .now-playing { width: 100% }
+@container (width < 920px) {
+  header[data-fullscreen=true]:has(.now-playing) {
+    grid-template-columns: 1fr calc(100% - 470px) 1fr;
+  }
+  header[data-fullscreen=true] .utilities button { width: 30px }
+}
+.song-copy { grid-area: copy; line-height: 1.35 }
+.song-copy > * { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
+.song-copy strong { font-size: 13px; font-weight: 600 }
+.song-copy span { color: #cedfe7; font-size: 11px }
+.song-duration { grid-area: controls; font-size: 12px; color: #d6eeef; font-variant-numeric: tabular-nums; padding-inline: 4px }
+.song-buttons { grid-area: controls; display: flex }
+.song-buttons button { width: 27px; height: 28px }
+.song-buttons button:hover:enabled { background: #d0fff12b }
+.song-buttons button:disabled { opacity: .34 }
+.song-buttons svg { width: 14px; height: 14px; fill: currentColor }
+.song-time { grid-area: time; display: flex; align-items: center; gap: 7px }
+.song-time progress { flex: 1; min-width: 0; height: 3px; appearance: none; border-radius: 6px; overflow: hidden }
+.song-time progress::-webkit-progress-bar { background: #e2f6ff30 }
+.song-time progress::-webkit-progress-value { background: #acede4 }
+.song-time small { font-size: 10px; color: #d6eeef; font-variant-numeric: tabular-nums }
+header .now-playing:not(:has(.song-time)) {
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  grid-template-areas: "art copy controls";
+}
+.song-time { flex-direction: column-reverse; gap: 4px }
+.song-time progress { width: 100%; flex: none }
+@container (width < 970px) {
+  header .now-playing {
+    grid-template-columns: 34px minmax(0, 1fr) auto;
+    grid-template-areas: "art copy controls";
+  }
+  header .now-playing .song-time { position: absolute; bottom: 3px; left: 50px; right: 94px }
+  .song-time small { display: none }
+  .song-time progress { height: 2px }
+}
+@container (width < 830px) {
+  header .now-playing { gap: 5px; padding-right: 6px }
+  .song-buttons button { width: 24px }
+  header .now-playing .song-time { left: 46px; right: 83px }
+}
+.scene[data-compact=true]:has(.now-playing) .selector {
+  top: calc(clamp(18px, 4cqh, 52px) + 81px);
+}
+@container (height < 470px) {
+  header:has(.now-playing) { top: 7px }
+  .scene:has(.now-playing) .selector,
+  .scene[data-compact=true]:has(.now-playing) .selector { top: 84px }
+  .scene:not([data-compact=true]):has(.now-playing) .readout { top: 40%; font-size: calc(15cqh * var(--scale)) }
+}

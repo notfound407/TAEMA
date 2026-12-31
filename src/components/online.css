@@ -1,0 +1,286 @@
+.film-library { margin-bottom: 14px }
+.film-library > a {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  width: 100%;
+  height: 38px;
+  border-radius: 12px;
+  padding: 0 12px;
+  margin: 5px 0;
+  font-size: 13px;
+  background: #ffffff0d;
+}
+.film-library :is(button, a):hover { background: #ffffff21 }
+.film-library svg { width: 13px; opacity: .82 }
+
+
+.scene[data-media=online] { min-height: 320px; min-width: 320px }
+.online-room {
+  display: grid;
+  height: 100%;
+  grid-template-rows: minmax(200px, 1fr) auto;
+  background: black;
+}
+.online-stage { display: flex; min-width: 0; min-height: 0 }
+.online-stage iframe { flex: 1 1 0; min-width: 200px; height: 100%; border: 0 }
+.online-stage aside {
+  display: flex;
+  align-items: center;
+  width: min(388px, 100% - 200px);
+  padding: 12px;
+  overflow: hidden;
+  background: var(--scene);
+}
+.online-stage .panel { width: 100%; max-height: 100% }
+.online-bar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 12px;
+  align-items: center;
+  padding: 12px clamp(12px, 2.5cqw, 44px);
+  background: linear-gradient(112deg, #0c283a, #001c2d 53%, #0b2637);
+  border-top: 1px solid #ffffff20;
+  overflow: hidden;
+}
+.online-bar .utilities { justify-self: end; padding: 3px }
+.online-bar .utilities button { width: 38px; height: 36px }
+.online-bar svg { width: 17px; height: 17px }
+.online-bar .film-picker { justify-self: start; height: 42px; padding-right: 4px }
+.film-picker select {
+  height: 100%;
+  width: 200px;
+  min-width: 0;
+  border-radius: inherit;
+  padding: 0 34px 0 43px;
+  font-size: 13px;
+  appearance: none;
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+.film-picker option { color: white; background-color: #0c283a }
+.film-picker.glass > svg:where(:not(.defs)) { pointer-events: none; position: absolute; left: 16px }
+.film-picker.glass > select + svg { left: auto; right: 82px; width: 14px }
+.film-picker :is(button, a) { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50% }
+.film-picker :is(button, a):hover { background-color: #ffffff1a }
+.film-picker :is(button, a) svg { width: 15px }
+.film-picker button svg { width: 14px }
+.online-timer { display: flex; align-items: center; gap: clamp(12px, 2cqw, 28px) }
+.online-time { text-align: center; font-variant-numeric: tabular-nums; line-height: 1; min-width: 84px }
+.online-time span { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: .13em; color: #bed4df }
+.online-time [role=timer] { margin-top: 3px; font-size: 28px; letter-spacing: -.04em }
+.online-bar .actions { position: static; transform: none; gap: 8px }
+.online-bar .round button { width: 38px; height: 38px }
+.online-bar .start button { min-width: 115px; font-size: 15px; height: 44px; padding: 0 16px; gap: 9px }
+.online-bar .start svg { width: 14px; height: 14px }
+.online-room .reveal-bar { display: block; width: 100%; height: 5px; border-radius: 0 }
+@container (width < 945px) {
+  .online-bar { padding: 9px 12px }
+  .film-picker select { width: min(200px, 50cqw - 290px) }
+}
+@container (width < 871px) {
+  .film-picker select { width: 66px; color: transparent }
+  .online-bar .utilities button { width: 34px }
+  .online-bar .start button { min-width: 94px; font-size: 13px; padding: 0 12px }
+}
+@container (width < 675px) {
+  .online-bar { grid-template-columns: 1fr auto; padding: 6px 10px; gap: 6px }
+  .online-bar .online-timer { grid-area: 1 / 1 / 2 / 3; justify-self: center; gap: 8px }
+  .online-bar .start button { height: 38px }
+  .online-bar .round button { height: 32px; width: 32px }
+  .online-bar .actions { gap: 4px }
+  .online-bar .film-picker, .online-bar .utilities { height: 36px }
+  .online-bar .utilities button, .film-picker :is(button, a) { width: 30px; height: 30px }
+  .film-picker select { width: min(200px, 100cqw - 231px); color: inherit; padding-left: 32px; font-size: 12px }
+  .film-picker.glass > svg:where(:not(.defs)) { left: 10px }
+  .film-picker.glass > select + svg { left: auto; right: 73px }
+  .online-time { min-width: 72px }
+  .online-time span { letter-spacing: .05em }
+  .online-time [role=timer] { font-size: 23px }
+}
+@container (width < 550px) {
+  .online-stage { flex-direction: column }
+  .online-stage iframe { min-height: 200px; width: 100% }
+  .online-stage aside { width: 100%; height: min(55%, 100% - 200px); padding: 4px }
+}
+@media (width < 550px) {
+  .scene[data-media=online]:has(aside) { min-height: 575px }
+}
+
+.paint {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  filter: brightness(var(--light));
+}
+.scene[data-media=color] .quote { color: var(--quote-ink) }
+.scene[data-media=color] .brand { color: var(--brand-ink) }
+.scene[data-media=color] .window-controls { color: var(--window-ink) }
+.scene[data-media=color][data-tint=true] .chrome {
+  --fill: #102638b0;
+  --selection: #ffffff33;
+}
+.palette h2 button { width: 28px; height: 28px; background: #ffffff12 }
+.palette h2 svg { width: 14px }
+.swatches { display: flex; gap: 8px; margin: 10px 0 4px }
+.swatches .color-field {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  border-radius: 13px;
+  background: #ffffff0d;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.swatches input { width: 30px; height: 30px; border: 0; padding: 0; cursor: pointer }
+.swatches input::-webkit-color-swatch-wrapper { padding: 0 }
+.swatches input::-webkit-color-swatch { border-radius: 50%; border: 1px solid #ffffff54 }
+.film-library { margin-top: 14px }
+.film-import { margin-bottom: 12px }
+.film-import > div {
+  display: flex;
+  align-items: center;
+  border-radius: 15px;
+  background: #02121f60;
+  border: 1px solid #ffffff29;
+  padding: 4px;
+  gap: 5px;
+}
+.film-import > div:focus-within { border-color: #a9d6eba6 }
+.film-import input { flex: 1; min-width: 0; font-size: 12px; padding: 0 0 0 7px; outline: none; user-select: text }
+.film-import input::placeholder { color: #b4c5d2 }
+.panel .film-import button {
+  width: auto;
+  margin: 0;
+  padding: 0 10px;
+  height: 31px;
+  gap: 4px;
+  font-size: 12px;
+  background: #c7eaff24;
+  border-radius: 11px;
+}
+.film-import svg { width: 14px }
+.panel .film-import small { margin: 6px 4px }
+.film-import:has([aria-invalid=true]) small { color: #f9c797 }
+.panel .release-label { text-align: center; margin: 12px auto; opacity: .72 }
+
+.film-library h2.favorites-title { margin: 17px 0 8px }
+.favorite-row {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding: 5px 6px;
+  border-radius: 15px;
+  margin: 6px 0;
+  background: #ffffff0d;
+}
+.favorite-row[data-active=true] { background: #a0dfff21; box-shadow: inset 0 0 0 1px #cdefff33 }
+.favorite-row button { height: 32px; width: 32px; flex: none }
+.favorite-row svg { width: 15px }
+.favorite-row .favorite-play {
+  flex: 1;
+  height: 44px;
+  min-width: 0;
+  text-align: left;
+  justify-content: flex-start;
+  padding: 0 7px;
+  gap: 10px;
+  border-radius: 11px;
+}
+.favorite-play span { min-width: 0 }
+.favorite-play strong {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 13px;
+  font-weight: 540;
+}
+.favorite-play small { line-height: 1.2 }
+.favorite-row.editing :is(input, span) {
+  font-size: 13px;
+  padding: 8px;
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  border-radius: 10px;
+}
+.favorite-row.editing input { background: #0003; user-select: text }
+.favorite-row.editing span { color: #ffcfbd }
+.favorite-row.editing span + button { color: #ffb899 }
+.film-library > [role=status] { color: #d4edff; margin-bottom: 8px }
+
+.paint[data-waves=true] { overflow: hidden }
+.paint[data-waves=true]::before, .paint[data-waves=true]::after {
+  content: '';
+  position: absolute;
+  inset: -20%;
+  opacity: .56;
+  background: radial-gradient(ellipse 49% 24% at center, var(--wave-a), transparent 100%);
+  animation: swell 19s ease-in-out infinite alternate;
+}
+.paint[data-waves=true]::after {
+  background: radial-gradient(ellipse 44% 31% at center, var(--wave-b), transparent 100%);
+  animation-duration: 27s;
+  animation-delay: -13s;
+  animation-direction: alternate-reverse;
+}
+@keyframes swell {
+  0% { transform: rotate(var(--wave-axis)) translate(-21%, -22%) rotate(-16deg) scale(1.12) }
+  50% { transform: rotate(var(--wave-axis)) translate(2%, 12%) rotate(8deg) scale(1.35, .92) }
+  100% { transform: rotate(var(--wave-axis)) translate(24%, -7%) rotate(-7deg) scale(.91, 1.36) }
+}
+
+.bili-access {
+  margin: 12px 0;
+  padding: 10px 11px;
+  border: 1px solid #ffffff17;
+  border-radius: 15px;
+  background: #a9d6eb0a;
+}
+.bili-access > div { display: flex; align-items: center; justify-content: space-between; gap: 5px; flex-wrap: wrap }
+.bili-access button { min-height: 32px; padding: 0 8px; font-size: 12px; gap: 6px }
+.bili-access > div button:first-child { background: #a9d6eb24; color: #ebfaff }
+.bili-access > div button:first-child svg { width: 16px }
+.bili-access > button { margin-top: 6px; background: #ffffff0d }
+.bili-access small { margin: 6px 3px 0; line-height: 1.55 }
+.bili-access [role=alert] { color: #ffc4a9 }
+.bili-access > button svg { width: 14px }
+.bili-access .bili-quality-note {
+  margin-top: 8px;
+  padding: 7px 9px;
+  border-left: 2px solid #93d8f5;
+  border-radius: 4px 9px 9px 4px;
+  background: #a9d6eb12;
+  color: #d3e9f5;
+}
+.native-bili {
+  flex: 1 1 0;
+  min-width: 200px;
+  min-height: 200px;
+  display: grid;
+  place-items: center;
+  color: #abc4d3;
+  font-size: 13px;
+  background: #060a0e;
+}
+.native-bili button { padding: 8px 16px; margin: 12px auto; background: #ffffff24 }
+.film-picker .bili-mode { font-size: 11px; color: #d4ecf8; background: #d7f0ff16 }
+.online-time .stream-resolution {
+  display: block;
+  margin-top: 3px;
+  font-size: 10px;
+  letter-spacing: .02em;
+  text-transform: none;
+  white-space: nowrap;
+}
+.swatches input[type=text] { flex: 1; min-width: 0; cursor: text }
+.film-picker .open-library { position: absolute; left: 3px; z-index: 1 }
+.film-picker .open-library svg { width: 17px }

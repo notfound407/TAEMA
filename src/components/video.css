@@ -1,0 +1,185 @@
+/* The timer and its overlays remain independent of the video element lifecycle. */
+.backdrop-media, .backdrop-media video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.backdrop-media { z-index: -1; overflow: hidden }
+.backdrop-media video {
+  object-fit: cover;
+  object-position: center;
+  filter: brightness(var(--light));
+  opacity: 0;
+  transition: opacity .44s ease, filter .22s ease;
+}
+.backdrop-media video[data-ready=true] { opacity: 1 }
+@starting-style { .backdrop-media video[data-ready=true] { opacity: 0 } }
+.scene:is([data-media=playing], [data-media=paused], [data-media=loading]) {
+  --fill: rgb(8 22 34 / calc(.28 + var(--intensity) * .1));
+  --outline: #ffffff26;
+}
+.scene:is([data-media=playing], [data-media=paused], [data-media=loading]) :is(.brand, .readout, .quote, .video-note) {
+  text-shadow: 0 1px 5px #0008, 0 3px 24px #0007;
+}
+.scene[data-ink=dark] .readout {
+  --outline: #0015262e;
+  color: #10212f;
+  text-shadow: 0 1px 8px #ffffff50;
+}
+.scene .letters { text-shadow: none }
+.scene .video-note {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 0;
+  width: min(32cqw, 320px);
+  font-size: 12px;
+  line-height: 1.35;
+}
+.source-dock, .playback-dock {
+  position: absolute;
+  bottom: calc(var(--foot) + 7px);
+  font-size: 13px;
+}
+.source-dock { left: var(--edge) }
+.playback-dock { right: var(--edge) }
+.source button {
+  height: 46px;
+  max-width: min(320px, 28cqw);
+  padding: 0 16px;
+  gap: 11px;
+}
+.source span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; min-width: 0 }
+.source svg { width: 17px }
+.source svg:last-child { width: 14px; opacity: .7 }
+.transport { padding: 4px 16px 4px 5px }
+.transport button { width: 36px; height: 38px; position: relative }
+.transport button:enabled:hover, .source button:hover { background: #ffffff12 }
+.transport svg { width: 16px }
+.transport input { width: 82px }
+.transport input, .timeline input { cursor: pointer; accent-color: #ecf5fa }
+.transport > .mute { margin-left: 7px }
+.transport .mute::before {
+  position: absolute;
+  left: -4px;
+  content: '';
+  height: 14px;
+  border-left: 1px solid #ffffff42;
+}
+.transport :disabled { opacity: .45 }
+.import-actions, .timeline { display: flex; align-items: center; gap: 8px; margin: 10px 0 12px }
+.import-actions button, .clear-library {
+  display: flex;
+  flex: 1;
+  font-size: 13px;
+  height: 38px;
+  gap: 7px;
+  background-color: #ffffff10;
+  box-shadow: inset 0 1px 1px #ffffff1c;
+}
+.import-actions button:hover, .clear-library:hover { background: #ffffff24 }
+.import-actions svg { width: 16px }
+.clear-library { width: 100%; margin: 10px 0 4px }
+.library-info, .library-error { overflow-wrap: anywhere }
+.panel .library-error { color: #ffe0be }
+.track select {
+  min-width: 0;
+  width: 54%;
+  padding: 6px 8px;
+  font: inherit;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  background: #ffffff10;
+  border-radius: 9px;
+  cursor: pointer;
+}
+.track option { background: #102938; color: #fff }
+.timeline { font-size: 11px; color: #d5ebf7 }
+.timeline input { flex: 1; min-width: 0 }
+@container (height < 610px) {
+  .source-dock, .playback-dock { bottom: calc(5cqh + 2px) }
+}
+@container (width < 980px) {
+  .transport input { display: none }
+  .transport { padding-right: 5px }
+  .source button { max-width: 22cqw }
+}
+@container (width < 730px) {
+  .source button { width: 44px; padding: 0 }
+  .source button :is(span, svg:last-child), .transport .skip-video { display: none }
+  .transport > .mute { margin: 0 }
+  .transport .mute::before { display: none }
+  .scene .video-note { display: none }
+}
+@container (width < 480px) {
+  .transport > .mute { display: none }
+  .source-dock { left: 4px }
+  .playback-dock { right: 4px }
+}
+.ambience { z-index: 2 }
+.sound-switch button { height: 46px; padding: 0 10px; gap: 9px }
+.sound-switch button:first-of-type { padding-left: 16px }
+.sound-switch button:hover { background: #ffffff14 }
+.sound-switch button + button { padding-right: 14px }
+.sound-switch button + button::before { content: ''; height: 15px; width: 1px; background: #ffffff38 }
+.sound-switch svg, .sound-sheet svg { width: 17px; height: 17px }
+.sound-switch button + button svg { width: 14px; transition: transform .3s var(--ease) }
+.sound-switch [aria-expanded=true] svg { transform: rotate(180deg) }
+.sound-switch i {
+  width: 26px;
+  height: 16px;
+  background: #bcced357;
+  padding: 3px;
+  border-radius: 20px;
+  transition: background .25s;
+}
+.sound-switch i::before {
+  content: '';
+  display: block;
+  background: white;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  transition: transform .3s var(--ease);
+}
+.sound-switch [aria-checked=true] i { background: #419c88 }
+.sound-switch [aria-checked=true] i::before { transform: translateX(10px) }
+#sound-options, .ambience [role=alert] { position: absolute; right: 0; bottom: calc(100% + 12px); width: min(276px, 92cqw) }
+.ambience [role=alert] { background: #172d3e; padding: 8px 12px; border-radius: 15px }
+.ambience:has(#sound-options) [role=alert] { bottom: calc(100% + 208px) }
+.sound-sheet {
+  --extra: #0b2336c7;
+  --blur: 26px;
+  display: grid;
+  padding: 16px;
+  gap: 14px;
+  border-radius: 24px;
+  transform-origin: 90% 100%;
+  animation: reveal .28s var(--ease);
+}
+.sound-sheet label { display: flex; align-items: center; gap: 8px; white-space: nowrap }
+.sound-sheet input { flex: 1; min-width: 0; accent-color: #b6ede3; cursor: pointer }
+.sound-sheet output { font-variant-numeric: tabular-nums; min-width: 37px; text-align: right }
+.sound-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px }
+.sound-grid button { background: #ffffff10; height: 52px; gap: 7px; border-radius: 14px }
+.sound-grid button:hover { background: #ffffff22 }
+.sound-grid button[aria-pressed=true] { background: #d5f2ee; color: #163c40 }
+@container (width < 730px) {
+  .sound-switch span, .sound-switch i { display: none }
+  .sound-switch [aria-checked=true] { background: #357e73 }
+}
+@container (width < 480px) {
+  .sound-switch button, .sound-switch button:first-of-type, .sound-switch button + button { padding: 0 6px; gap: 4px }
+}
+/* Keep the local player's transport and ambience independently accessible. */
+.scene .playback-dock.ambience[data-local-video=true] { translate: 0 -56px }
+.ambience[data-local-video=true] .sound-switch span { display: none }
+.online-bar .utilities .online-sound:is([data-playing=true], [aria-expanded=true]) {
+  color: #c0fff4; background: #34766e; box-shadow: inset 0 0 0 1px #9ce5d887;
+}
+@container (675px <= width < 900px) {
+  .scene .online-bar { gap: 6px; padding-inline: 8px }
+  .scene .online-bar .utilities button { width: 29px }
+  .scene .online-bar .online-timer { gap: 8px }
+}

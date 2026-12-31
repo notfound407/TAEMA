@@ -1,0 +1,35 @@
+@font-face {
+  font-family: Folio;
+  src: url('/fonts/instrument-serif-latin.woff2') format('woff2');
+}
+dialog.sakura {
+  position: fixed; inset: 0; margin: 0; padding: 0; border: none;
+  width: 100vw; height: 100dvh; max-width: none; max-height: none;
+  background: #000; color: white; overflow: hidden; cursor: pointer;
+  outline: none; user-select: none;
+}
+dialog.sakura::backdrop { background: transparent; backdrop-filter: none; }
+dialog.sakura[data-light=true] { background: #f8f2e4; color: #74374f; }
+.sakura canvas { position: absolute; inset: 0; width: 100%; height: 66%; }
+.sakura canvas:first-child { filter: blur(1.4px); }
+.sakura canvas:last-of-type { height: 100%; }
+.sakura span {
+  position: absolute; top: 65%; left: 50%; transform: translate(-50%, -50%);
+  white-space: nowrap; font: 400 min(13vw, 13vh, 166px)/1.2 Folio, 'Palatino Linotype', serif;
+  letter-spacing: .035em; text-shadow: 0 0 .44em #96bcff66;
+}
+.sakura[data-light=true] span { text-shadow: 0 0 .5em #ec799066; }
+/* Fade from a solid field on launch, never flash the timer underneath. */
+dialog.sakura[data-still=false]::backdrop { background: #000; animation: sakura-veil 1.1s both; }
+dialog.sakura[data-light=true][data-still=false]::backdrop { background: #f8f2e4; }
+dialog.sakura[data-still=false] { animation: sakura-cycle 4.9s ease-in-out both; }
+.sakura[data-still=false] span { animation: inscription 2.3s .24s both; }
+.sakura[data-still=false] canvas:first-child { animation: canopy 6s ease-in-out both; }
+.sakura[data-still=false] canvas:nth-child(2) { animation: canopy 5s ease-in-out reverse both; }
+@keyframes canopy { from { transform: scale(1.055) translateX(-1%); } to { transform: scale(1.02) translateX(.6%); } }
+@keyframes inscription { from { opacity: 0; filter: blur(7px); letter-spacing: .09em; } }
+@keyframes sakura-veil { 0%, 98% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes sakura-cycle {
+  0%, 100% { opacity: 0; }
+  19%, 81% { opacity: 1; }
+}
