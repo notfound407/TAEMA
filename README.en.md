@@ -21,9 +21,9 @@
 
 ## A moment of your own.
 
-Choose a soundscape, set 25 minutes, and press **Space**. Between focus and rest, a line of Japanese poetry stays on the screen. When you want the desktop to recede, press **H** to hide the controls while the countdown continues in the background.
+Put on a favorite song, choose 25 minutes, and press **Space**. A line of Japanese poetry sits below the countdown. When you want the screen to fade into the background, press **H** to hide the controls. The timer keeps running.
 
-![TAEMA home: the TAEMA wordmark and quick tools above a 25-minute countdown, a Man’yōshū poem below, and an expandable ambient sound control in the corner](docs/home.jpg)
+![TAEMA windowed music view: the current Apple Music track’s artwork, title, artist, progress, and controls appear above a 25-minute countdown and a Man’yōshū poem](docs/now-playing.jpg)
 
 ### 01　Find your rhythm
 
@@ -81,6 +81,10 @@ Open the sound panel in the lower right. A crackling fireplace, waves, plum rain
 ![The TAEMA ambient sound panel with fireplace, waves, plum rain, white noise, and a volume slider](docs/ambient.jpg)
 
 With Apple Music or NetEase Cloud Music playing, the current track can appear above the timer. Artwork, progress, and controls depend on what the player shares. Your music stays in the original player.
+
+In full screen (**F11**), the music player and timer stay on the central axis, leaving more room for focus.
+
+![TAEMA fullscreen music view: the music player is centered above a 25-minute countdown and a Man’yōshū poem, with TAEMA｜絶え間 in the upper left](docs/now-playing-fullscreen.jpg)
 
 ## Getting started
 
