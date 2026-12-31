@@ -14,10 +14,10 @@
 </p>
 
 <p align="center">
-  <img src="docs/taema.gif" width="720" alt="TAEMA moonlight startup: autumn wind parts the clouds, moonlight slips through, then TAEMA and the slogan appear">
+  <img src="docs/taema.gif" width="720" alt="TAEMA sakura startup: blue-violet blossoms drift across a dark sky, with TAEMA above 「于時間的間隙，尋得片刻澄明」">
 </p>
 
-<p align="center"><sub>Moonlight through the clouds · Night palette　 /　 Windows 1.1.0 alpha　 /　 Traditional Chinese interface</sub></p>
+<p align="center"><sub>Sakura · Night palette　 /　 Windows 1.1.0 alpha　 /　 Traditional Chinese interface</sub></p>
 
 ## 秋風に　たなびく雲の　絶え間より
 
@@ -80,14 +80,14 @@ Select **縮小計時器** in the top right to move the countdown just above Sta
 
 - **Light**　Pick a solid colour or a slowly shifting gradient. WebGL2 Liquid Glass adds highlights that follow the pointer. Gaussian blur and reduced motion are available too.
 - **Poetry**　Read selections from the *Man’yōshū* and *Ogura Hyakunin Isshu*, or add your own lines.
-- **Startup**　Under **設定 → 畫面**, preview the two moonlight palettes or turn the animation off. Reduced motion shows a still frame.
+- **Startup**　1.1.0 alpha restores the original cherry-blossom animation, with the Still Focus wordmark changed to TAEMA and 「于時間的間隙，尋得片刻澄明」 added beneath it. Under **設定 → 畫面**, preview the dark Moonlit Night and light Spring Dawn palettes or turn the animation off. Reduced motion shows a still frame.
 
 <details>
-<summary>Compare Moonlit Night and Dawn</summary>
+<summary>Compare Moonlit Night and Spring Dawn</summary>
 
 <p align="center">
-  <img src="docs/moonlight-night.jpg" width="49%" alt="Moonlit Night: indigo clouds part around a bright moon, revealing TAEMA and 絶え間｜間隙">
-  <img src="docs/moonlight-dawn.jpg" width="49%" alt="Dawn: an ivory and mist-blue sky with a pale moon and blue-grey clouds, revealing TAEMA and 絶え間｜間隙">
+  <img src="docs/sakura-night.jpg" width="49%" alt="Moonlit Night: blue-violet cherry blossoms against a dark sky, with TAEMA above 「于時間的間隙，尋得片刻澄明」">
+  <img src="docs/sakura-dawn.jpg" width="49%" alt="Spring Dawn: pink cherry blossoms on an ivory ground, with TAEMA above 「于時間的間隙，尋得片刻澄明」">
 </p>
 
 </details>

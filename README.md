@@ -14,10 +14,10 @@
 </p>
 
 <p align="center">
-  <img src="docs/taema.gif" width="720" alt="TAEMA 云隙月光启动画面：秋风吹开层云，月光漏出，显现 TAEMA 与「於時間的間隙，尋得片刻澄明」">
+  <img src="docs/taema.gif" width="720" alt="TAEMA 樱花启动画面：蓝紫色樱花飘落，中央是 TAEMA 字标，下方是「于時間的間隙，尋得片刻澄明」">
 </p>
 
-<p align="center"><sub>雲隙月光 · 月夜启动画面　 /　 Windows 1.1.0 alpha　 /　 繁体中文界面</sub></p>
+<p align="center"><sub>櫻花 · 月夜启动画面　 /　 Windows 1.1.0 alpha　 /　 繁体中文界面</sub></p>
 
 ## 秋風に　たなびく雲の　絶え間より
 
@@ -80,14 +80,14 @@ TAEMA 不仅是一款番茄钟，更是一处属于自己的数字静谧空间�
 
 - **光影**　挑一种纯色，或让渐变缓缓流动。WebGL2 Liquid Glass 让高光跟随鼠标，也可以改用高斯模糊或减少动态效果。
 - **和歌**　首页收录《万叶集》和《小仓百人一首》选篇。你也可以添加自己的句子。
-- **启动画面**　「設定 → 畫面」可以预览两种云隙月光配色、关闭启动动画。启用减少动态效果时以静态画面呈现。
+- **启动画面**　1.1.0 alpha 恢复原来的樱花动画；主字标由 Still Focus 改为 TAEMA，并在下方加入「于時間的間隙，尋得片刻澄明」。「設定 → 畫面」可以预览深色月夜与浅色春晓两种樱花配色、关闭启动动画；启用减少动态效果时以静态画面呈现。
 
 <details>
-<summary>对比「月夜」与「晨光」两种云隙月光配色</summary>
+<summary>对比「月夜」与「春晓」两种樱花配色</summary>
 
 <p align="center">
-  <img src="docs/moonlight-night.jpg" width="49%" alt="月夜云隙月光：秋风吹开深蓝层云，清亮月光从间隙洒落，显现 TAEMA 与絶え間｜間隙">
-  <img src="docs/moonlight-dawn.jpg" width="49%" alt="晨光云隙月光：象牙白与雾蓝天空，晨光中的云层和柔和月轮，显现 TAEMA 与絶え間｜間隙">
+  <img src="docs/sakura-night.jpg" width="49%" alt="月夜樱花：蓝紫色樱花飘落在深色天幕，中央是 TAEMA 与「于時間的間隙，尋得片刻澄明」">
+  <img src="docs/sakura-dawn.jpg" width="49%" alt="春晓樱花：米白底色与粉色樱花，中央是 TAEMA 与「于時間的間隙，尋得片刻澄明」">
 </p>
 
 </details>
