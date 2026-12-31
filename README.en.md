@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/notfound407/STILL-FOCUS/releases"><b>Download for Windows x64</b></a>　·　<a href="https://github.com/notfound407/STILL-FOCUS/releases">Releases</a>　·　<a href="https://github.com/notfound407/STILL-FOCUS/issues">Report an issue</a>　·　<a href="LICENSE">MIT</a>
+  <a href="https://github.com/notfound407/TAEMA/releases"><b>Download for Windows x64</b></a>　·　<a href="https://github.com/notfound407/TAEMA/releases">Releases</a>　·　<a href="https://github.com/notfound407/TAEMA/issues">Report an issue</a>　·　<a href="LICENSE">MIT</a>
 </p>
 
 <p align="center">
@@ -18,24 +18,6 @@
 </p>
 
 <p align="center"><sub>Sakura · Night palette　 /　 Windows 1.1.0　 /　 Traditional Chinese interface</sub></p>
-
-## 秋風に　たなびく雲の　絶え間より
-
-> 秋風に　たなびく雲の　絶え間より<br>
-> もれ出づる月の　影のさやけさ<br>
-> <sub>Shin Kokin Wakashū · Fujiwara no Akisuke</sub>
-
-The autumn wind blows; drifting clouds unfurl. Through a gap in the clouds, clear moonlight quietly falls.
-
-*Taema* (絶え間) means an interval, a pause, a gap—a classical word taken directly from the poem. It is the heart of this app: focus and rest are treated as two natural states in the flow of time. Just as moonlight passes through the gap between clouds, focus does not mean cutting yourself off from the world. It is a clear, quiet stretch of time set aside amid the noise and rhythm of everyday life.
-
-- **間 · Gap**　Honour the natural alternation of focus and rest.
-- **静 · Stillness**　Reduce visual noise and make room for immersive concentration.
-- **光 · Light**　Draw on moonlight through clouds to shape a clear, gentle Liquid Glass language.
-
-TAEMA is more than a Pomodoro timer. It is a small digital sanctuary of your own.
-
-<p align="center"><sub>1.1.0 is the first stable release under the TAEMA name: a new identity, the returned cherry-blossom opener, and a clear pause between moments.</sub></p>
 
 ## A moment of your own.
 
@@ -80,7 +62,7 @@ Select **縮小計時器** in the top right to move the countdown just above Sta
 
 - **Light**　Pick a solid colour or a slowly shifting gradient. WebGL2 Liquid Glass adds highlights that follow the pointer. Gaussian blur and reduced motion are available too.
 - **Poetry**　Read selections from the *Man’yōshū* and *Ogura Hyakunin Isshu*, or add your own lines.
-- **Startup**　The release restores the original cherry-blossom animation, with the Still Focus wordmark changed to TAEMA and 「于時間的間隙，尋得片刻澄明」 added beneath it. Under **設定 → 畫面**, preview the dark Moonlit Night and light Spring Dawn palettes or turn the animation off. Reduced motion shows a still frame.
+- **Startup**　Choose the dark Moonlit Night or light Spring Dawn cherry-blossom palette, or turn the animation off under **設定 → 畫面**. The wordmark is TAEMA, with 「于時間的間隙，尋得片刻澄明」 beneath it. Reduced motion shows a still frame.
 
 <details>
 <summary>Compare Moonlit Night and Spring Dawn</summary>
@@ -102,7 +84,7 @@ With Apple Music or NetEase Cloud Music playing, the current track can appear ab
 
 ## Getting started
 
-1. Go to [GitHub Releases](https://github.com/notfound407/STILL-FOCUS/releases) and download the **1.1.0** release for Windows x64: `TAEMA-1.1.0-windows-x64-setup.exe`. Microsoft Edge WebView2 is required.
+1. Go to [GitHub Releases](https://github.com/notfound407/TAEMA/releases) and download the **1.1.0** release for Windows x64: `TAEMA-1.1.0-windows-x64-setup.exe`. Microsoft Edge WebView2 is required.
 2. The installer is unsigned. Windows may show “Unknown publisher.” Check the download source, then run `Get-FileHash .\TAEMA-1.1.0-windows-x64-setup.exe -Algorithm SHA256` in PowerShell from the download folder and compare it with `SHA256SUMS.txt` from the same release. If they differ, do not run the installer.
 3. Install for your Windows account. Pick a duration in the top right and press **Space**. **The app interface is in Traditional Chinese.** These shortcuts work on the main screen.
 
