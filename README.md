@@ -17,7 +17,7 @@
   <img src="docs/taema.gif" width="720" alt="TAEMA 樱花启动画面：蓝紫色樱花飘落，中央是 TAEMA 字标，下方是「于時間的間隙，尋得片刻澄明」">
 </p>
 
-<p align="center"><sub>櫻花 · 月夜启动画面　 /　 Windows 1.1.0 alpha　 /　 繁体中文界面</sub></p>
+<p align="center"><sub>櫻花 · 月夜启动画面　 /　 Windows 1.1.0　 /　 繁体中文界面</sub></p>
 
 ## 秋風に　たなびく雲の　絶え間より
 
@@ -35,7 +35,7 @@
 
 TAEMA 不仅是一款番茄钟，更是一处属于自己的数字静谧空间。
 
-<p align="center"><sub>1.1.0 alpha 是预发布版本，品牌与体验仍在持续打磨。稳定的 1.0.8 安装包仍可在版本记录中找到。</sub></p>
+<p align="center"><sub>1.1.0 是 TAEMA｜絶え間 的首个正式版本。全新品牌、回归的樱花启动画面，以及于时间间隙寻得片刻澄明的专注体验。</sub></p>
 
 ## 留一段时间，给自己。
 
@@ -58,7 +58,7 @@ TAEMA 不仅是一款番茄钟，更是一处属于自己的数字静谧空间�
 <summary>查看计时、外观与 Liquid Glass 设置</summary>
 
 <p align="center">
-  <img src="docs/settings.jpg" width="49%" alt="TAEMA 1.1.0 alpha 计时设置，包含专注时长预设、自订时长与版本日志入口">
+  <img src="docs/settings.jpg" width="49%" alt="TAEMA 1.1.0 计时设置，包含专注时长预设、自订时长与版本日志入口">
   <img src="docs/settings-appearance.jpg" width="49%" alt="TAEMA 外观设置，包含背景颜色、亮度、玻璃强度、计时器大小与玻璃材质">
 </p>
 
@@ -80,7 +80,7 @@ TAEMA 不仅是一款番茄钟，更是一处属于自己的数字静谧空间�
 
 - **光影**　挑一种纯色，或让渐变缓缓流动。WebGL2 Liquid Glass 让高光跟随鼠标，也可以改用高斯模糊或减少动态效果。
 - **和歌**　首页收录《万叶集》和《小仓百人一首》选篇。你也可以添加自己的句子。
-- **启动画面**　1.1.0 alpha 恢复原来的樱花动画；主字标由 Still Focus 改为 TAEMA，并在下方加入「于時間的間隙，尋得片刻澄明」。「設定 → 畫面」可以预览深色月夜与浅色春晓两种樱花配色、关闭启动动画；启用减少动态效果时以静态画面呈现。
+- **启动画面**　正式版恢复原来的樱花动画；主字标由 Still Focus 改为 TAEMA，并在下方加入「于時間的間隙，尋得片刻澄明」。「設定 → 畫面」可以预览深色月夜与浅色春晓两种樱花配色、关闭启动动画；启用减少动态效果时以静态画面呈现。
 
 <details>
 <summary>对比「月夜」与「春晓」两种樱花配色</summary>
@@ -102,8 +102,8 @@ TAEMA 不仅是一款番茄钟，更是一处属于自己的数字静谧空间�
 
 ## 开始使用
 
-1. 从 [GitHub Releases](https://github.com/notfound407/STILL-FOCUS/releases) 下载 **1.1.0 alpha** 的 Windows x64 预发布安装包 `TAEMA-1.1.0-alpha-windows-x64-setup.exe`。需要 Microsoft Edge WebView2。
-2. 预发布安装包没有 Windows 数字签名，系统可能显示“未知发布者”。安装前请确认下载来源，在下载目录运行 `Get-FileHash .\TAEMA-1.1.0-alpha-windows-x64-setup.exe -Algorithm SHA256`，与同一版本的 `SHA256SUMS.txt` 比对。不一致时请勿运行。
+1. 从 [GitHub Releases](https://github.com/notfound407/STILL-FOCUS/releases) 下载 **1.1.0** 的 Windows x64 正式安装包 `TAEMA-1.1.0-windows-x64-setup.exe`。需要 Microsoft Edge WebView2。
+2. 安装包没有 Windows 数字签名，系统可能显示“未知发布者”。安装前请确认下载来源，在下载目录运行 `Get-FileHash .\TAEMA-1.1.0-windows-x64-setup.exe -Algorithm SHA256`，与同一版本的 `SHA256SUMS.txt` 比对。不一致时请勿运行。
 3. 为当前 Windows 用户安装后，在右上角选择时长，按空格开始。**应用界面为繁体中文**，下表适用于主界面。
 
 | 按键 | 操作 |

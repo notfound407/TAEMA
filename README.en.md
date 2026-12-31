@@ -17,7 +17,7 @@
   <img src="docs/taema.gif" width="720" alt="TAEMA sakura startup: blue-violet blossoms drift across a dark sky, with TAEMA above 「于時間的間隙，尋得片刻澄明」">
 </p>
 
-<p align="center"><sub>Sakura · Night palette　 /　 Windows 1.1.0 alpha　 /　 Traditional Chinese interface</sub></p>
+<p align="center"><sub>Sakura · Night palette　 /　 Windows 1.1.0　 /　 Traditional Chinese interface</sub></p>
 
 ## 秋風に　たなびく雲の　絶え間より
 
@@ -35,7 +35,7 @@ The autumn wind blows; drifting clouds unfurl. Through a gap in the clouds, clea
 
 TAEMA is more than a Pomodoro timer. It is a small digital sanctuary of your own.
 
-<p align="center"><sub>1.1.0 alpha is a pre-release. The brand and experience are still being refined. The stable 1.0.8 installer remains available under Releases.</sub></p>
+<p align="center"><sub>1.1.0 is the first stable release under the TAEMA name: a new identity, the returned cherry-blossom opener, and a clear pause between moments.</sub></p>
 
 ## A moment of your own.
 
@@ -58,7 +58,7 @@ Try 25 minutes for a page of notes or 45 for a chapter. You can also choose 50, 
 <summary>View timer, appearance, and Liquid Glass settings</summary>
 
 <p align="center">
-  <img src="docs/settings.jpg" width="49%" alt="TAEMA 1.1.0 alpha timer settings with focus presets, custom durations, and the release log entry">
+  <img src="docs/settings.jpg" width="49%" alt="TAEMA 1.1.0 timer settings with focus presets, custom durations, and the release log entry">
   <img src="docs/settings-appearance.jpg" width="49%" alt="TAEMA appearance settings with background colour, brightness, glass strength, timer size, and glass material">
 </p>
 
@@ -80,7 +80,7 @@ Select **縮小計時器** in the top right to move the countdown just above Sta
 
 - **Light**　Pick a solid colour or a slowly shifting gradient. WebGL2 Liquid Glass adds highlights that follow the pointer. Gaussian blur and reduced motion are available too.
 - **Poetry**　Read selections from the *Man’yōshū* and *Ogura Hyakunin Isshu*, or add your own lines.
-- **Startup**　1.1.0 alpha restores the original cherry-blossom animation, with the Still Focus wordmark changed to TAEMA and 「于時間的間隙，尋得片刻澄明」 added beneath it. Under **設定 → 畫面**, preview the dark Moonlit Night and light Spring Dawn palettes or turn the animation off. Reduced motion shows a still frame.
+- **Startup**　The release restores the original cherry-blossom animation, with the Still Focus wordmark changed to TAEMA and 「于時間的間隙，尋得片刻澄明」 added beneath it. Under **設定 → 畫面**, preview the dark Moonlit Night and light Spring Dawn palettes or turn the animation off. Reduced motion shows a still frame.
 
 <details>
 <summary>Compare Moonlit Night and Spring Dawn</summary>
@@ -102,8 +102,8 @@ With Apple Music or NetEase Cloud Music playing, the current track can appear ab
 
 ## Getting started
 
-1. Go to [GitHub Releases](https://github.com/notfound407/STILL-FOCUS/releases) and download the **1.1.0 alpha** pre-release for Windows x64: `TAEMA-1.1.0-alpha-windows-x64-setup.exe`. Microsoft Edge WebView2 is required.
-2. The pre-release installer is unsigned. Windows may show “Unknown publisher.” Check the download source, then run `Get-FileHash .\TAEMA-1.1.0-alpha-windows-x64-setup.exe -Algorithm SHA256` in PowerShell from the download folder and compare it with `SHA256SUMS.txt` from the same release. If they differ, do not run the installer.
+1. Go to [GitHub Releases](https://github.com/notfound407/STILL-FOCUS/releases) and download the **1.1.0** release for Windows x64: `TAEMA-1.1.0-windows-x64-setup.exe`. Microsoft Edge WebView2 is required.
+2. The installer is unsigned. Windows may show “Unknown publisher.” Check the download source, then run `Get-FileHash .\TAEMA-1.1.0-windows-x64-setup.exe -Algorithm SHA256` in PowerShell from the download folder and compare it with `SHA256SUMS.txt` from the same release. If they differ, do not run the installer.
 3. Install for your Windows account. Pick a duration in the top right and press **Space**. **The app interface is in Traditional Chinese.** These shortcuts work on the main screen.
 
 | Key | Action |
